@@ -10,7 +10,12 @@ jobs:
           sudo apt-get update && sudo apt-get install -y ninja-build
           pip install flet paho-mqtt
           mkdir -p assets && cp logo.png assets/icon.png || true
-          flet build apk TarasApp.py --product "TarasApp"
+          - name: Build APK
+        run: |
+          mkdir -p assets
+          cp логотип.png assets/icon.png || echo "No icon"
+          # Додаємо "echo y |" на початку рядка нижче:
+          echo y | flet build apk TarasApp.py --product "TarasApp"
       - uses: actions/upload-artifact@v4
         with:
           name: Ready-APK
