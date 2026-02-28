@@ -1,0 +1,17 @@
+name: Build APK
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          sudo apt-get update && sudo apt-get install -y ninja-build
+          pip install flet paho-mqtt
+          mkdir -p assets && cp logo.png assets/icon.png || true
+          flet build apk TarasApp.py --product "TarasApp"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ready-APK
+          path: build/apk/*.apk
